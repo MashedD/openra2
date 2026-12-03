@@ -1,0 +1,11 @@
+CONFIG_WINDOWS = 1
+CPU = x86_64
+PREFIX = x86_64-w64-mingw32-
+IPATH = /usr/x86_64-w64-mingw32/include
+LPATH = /usr/x86_64-w64-mingw32/lib
+CC = $(PREFIX)gcc
+STRIP = $(PREFIX)strip
+WINDRES = $(PREFIX)windres
+CFLAGS = -static -static-libgcc -I$(IPATH)
+LIBS = -L$(LPATH) -lws2_32 -lole32 -static -static-libgcc
+

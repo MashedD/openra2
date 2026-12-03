@@ -183,7 +183,7 @@ netadr_t net_parseIP(const char *ip) {
         addrlen = (int) (delim - ip);
         memcpy(addr, ip, addrlen);
         inet_pton(AF_INET, addr, &addr6);
-        memcpy(&address.ip.u8, &addr6.s6_addr, sizeof(in_addr_t));
+        memcpy(&address.ip.u8, &addr6.s6_addr, sizeof(uint32_t));
     }
     return address;
 }
@@ -222,7 +222,7 @@ netadr_t net_parseIPAddressBase(const char *ip) {
     if (delim) {
         address.type = NA_IP;
         inet_pton(AF_INET, ip, &addr6);
-        memcpy(address.ip.u8, addr6.s6_addr, sizeof(in_addr_t));
+        memcpy(address.ip.u8, addr6.s6_addr, sizeof(uint32_t));
         return address;
     }
     return address;
@@ -277,7 +277,7 @@ netadr_t net_parseIPAddressMask(const char *ip) {
             address.mask_bits = 32;
         }
         inet_pton(AF_INET, addr, &addr6);
-        memcpy(address.ip.u8, addr6.s6_addr, sizeof(in_addr_t));
+        memcpy(address.ip.u8, addr6.s6_addr, sizeof(uint32_t));
         return address;
     }
     return address;

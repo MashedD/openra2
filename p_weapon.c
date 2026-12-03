@@ -684,7 +684,7 @@ void Weapon_RocketLauncher(edict_t *ent) {
 /**
  *
  */
-static void blaster_fire(edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, int effect) {
+static void blaster_fire(edict_t *ent, vec3_t g_offset, int damage, qboolean is_hyper, int effect) {
     vec3_t  forward, right;
     vec3_t  start;
     vec3_t  offset;
@@ -698,12 +698,12 @@ static void blaster_fire(edict_t *ent, vec3_t g_offset, int damage, qboolean hyp
     P_ProjectSource(ent->client, ent->s.origin, offset, forward, right, start);
     VectorScale(forward, -2, ent->client->kick_origin);
     ent->client->kick_angles[0] = -1;
-    fire_blaster(ent, start, forward, damage, 1000, effect, hyper);
+    fire_blaster(ent, start, forward, damage, 1000, effect, is_hyper);
 
     // send muzzle flash
     gi.WriteByte(SVC_MUZZLEFLASH);
     gi.WriteShort(ent - g_edicts);
-    if (hyper) {
+    if (is_hyper) {
         gi.WriteByte(MZ_HYPERBLASTER | is_silenced);
     } else {
         gi.WriteByte(MZ_BLASTER | is_silenced);

@@ -1,7 +1,12 @@
 #ifndef G_NET_H
 #define G_NET_H
 
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
 #include <arpa/inet.h>
+#endif
 #define IP4_LEN  4
 #define IP6_LEN 16
 
